@@ -150,7 +150,7 @@ De esta manera, el sistema obtiene una proyección aproximada de veinte segundos
 
 Random Forest es un método de aprendizaje automático supervisado que utiliza múltiples árboles de decisión para clasificar los datos.
 
-En MOTORSENSE se emplea un modelo compuesto por 100 árboles de decisión, que analizan las variables de entrada:
+En MOTORSENSE se emplea un modelo compuesto por 100 árboles de decisión, que analizan las siguientes variables de entrada:
 
 $$
 X=[V,T,I]
@@ -162,22 +162,33 @@ Donde:
 - \(T\): temperatura.
 - \(I\): corriente eléctrica.
 
-Cada árbol genera una clasificación individual. La decisión final se obtiene mediante votación mayoritaria:
+Cada árbol genera una clasificación individual. La decisión final se obtiene mediante un proceso de votación mayoritaria:
 
 $$
 \boxed{
-\hat{C}=\operatorname{Moda}
-\{h_1(X),h_2(X),\ldots,h_{100}(X)\}
+\hat{C}=\mathrm{Moda}
+\left\{
+h_1(X),h_2(X),\ldots,h_{100}(X)
+\right\}
 }
 $$
 
 Donde:
 
-- \(h_i(X)\): clasificación generada por cada árbol.
-- \(\hat{C}\): categoría final del modelo.
-- Moda: categoría que recibe la mayor cantidad de votos.
+- \(X\): conjunto de variables de entrada.
+- \(h_i(X)\): clasificación generada por el árbol de decisión número \(i\).
+- \(100\): cantidad total de árboles del modelo.
+- \(\hat{C}\): categoría final obtenida mediante la votación mayoritaria.
 
-El resultado permite identificar uno de los tres estados de funcionamiento: NORMAL, WARNING o CRITICAL.
+**Aplicación en MOTORSENSE:**
+
+El algoritmo analiza simultáneamente las mediciones de vibración, temperatura y corriente eléctrica. Cada árbol genera una predicción sobre el estado del motor y, posteriormente, el modelo selecciona la categoría con mayor cantidad de votos.
+
+El resultado final permite clasificar el funcionamiento del motor en tres estados:
+
+- **NORMAL:** condiciones de funcionamiento normales.
+- **WARNING:** presencia de condiciones de advertencia.
+- **CRITICAL:** presencia de condiciones críticas.
 
 ### 4.5. Integración de los métodos
 
