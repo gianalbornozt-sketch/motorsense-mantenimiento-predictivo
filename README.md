@@ -1,9 +1,7 @@
 # MOTORSENSE
 ### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
 
-
-# MOTORSENSE
-### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
+---
 
 ## 1. Introducción
 
@@ -54,23 +52,23 @@ MOTORSENSE integra métodos numéricos y algoritmos de aprendizaje automático p
 
 Este procedimiento permite comparar las mediciones de los sensores con valores de referencia para identificar el estado de funcionamiento del motor.
 
-Matemáticamente, se puede representar mediante una función por tramos:
+La clasificación se representa mediante la siguiente función:
 
 $$
 E(x)=
 \begin{cases}
-NORMAL, & x \leq U_a\\
-WARNING, & U_a < x \leq U_c\\
+NORMAL, & x \leq U_a \\
+WARNING, & U_a < x \leq U_c \\
 CRITICAL, & x > U_c
 \end{cases}
 $$
 
 Donde:
 
-- \(x\): valor medido por el sensor.
-- \(U_a\): umbral de advertencia.
-- \(U_c\): umbral crítico.
-- \(E(x)\): estado identificado.
+- x: valor medido por el sensor.
+- Ua: umbral de advertencia.
+- Uc: umbral crítico.
+- E(x): estado identificado.
 
 Este procedimiento se aplica a las variables monitoreadas para generar alertas cuando los valores superan los límites establecidos.
 
@@ -81,40 +79,38 @@ Se emplea el método de mínimos cuadrados para encontrar una recta que represen
 La ecuación general es:
 
 $$
-\boxed{\hat{y}=a+bt}
+\hat{y}=a+bt
 $$
 
 Donde:
 
-- \(\hat{y}\): valor estimado.
-- \(a\): intercepto de la recta.
-- \(b\): pendiente.
-- \(t\): índice de tiempo o de observación.
-
-Para determinar los coeficientes se utilizan las siguientes expresiones:
+- ŷ: valor estimado.
+- a: intercepto de la recta.
+- b: pendiente.
+- t: índice de tiempo o de observación.
 
 **Cálculo de la pendiente:**
 
 $$
-\boxed{
-b=\frac{n\sum t_i y_i-\sum t_i\sum y_i}
-{n\sum t_i^2-(\sum t_i)^2}
+b=
+\frac{
+n\sum t_i y_i-(\sum t_i)(\sum y_i)
+}{
+n\sum t_i^2-(\sum t_i)^2
 }
 $$
 
 **Cálculo del intercepto:**
 
 $$
-\boxed{
 a=\frac{\sum y_i-b\sum t_i}{n}
-}
 $$
 
-Donde \(n\) representa la cantidad de observaciones utilizadas.
+Donde n representa la cantidad de observaciones utilizadas.
 
 **Aplicación en MOTORSENSE:**
 
-El procedimiento se realiza utilizando las últimas diez mediciones de cada variable. A partir de los datos registrados se calculan la pendiente y el intercepto, obteniendo una función matemática que representa la tendencia de la vibración, temperatura y corriente eléctrica.
+El procedimiento utiliza las últimas diez mediciones de cada variable. A partir de los datos registrados se calculan la pendiente y el intercepto, obteniendo una función matemática que representa la tendencia de la vibración, temperatura y corriente eléctrica.
 
 Una pendiente positiva indica una tendencia creciente; una negativa representa una tendencia decreciente.
 
@@ -125,16 +121,16 @@ Una vez obtenida la ecuación mediante mínimos cuadrados, se utiliza para estim
 La expresión empleada es:
 
 $$
-\boxed{\hat{y}_{n+k}=a+b(n+k)}
+\hat{y}_{n+k}=a+b(n+k)
 $$
 
 Donde:
 
-- \(a\): intercepto calculado.
-- \(b\): pendiente de la recta.
-- \(n\): última observación disponible.
-- \(k\): número de pasos futuros.
-- \(\hat{y}_{n+k}\): valor proyectado.
+- a: intercepto calculado.
+- b: pendiente de la recta.
+- n: última observación disponible.
+- k: número de pasos futuros.
+- ŷ: valor proyectado.
 
 En MOTORSENSE se proyectan diez pasos futuros por variable.
 
@@ -158,31 +154,28 @@ $$
 
 Donde:
 
-- \(V\): vibración.
-- \(T\): temperatura.
-- \(I\): corriente eléctrica.
+- V: vibración.
+- T: temperatura.
+- I: corriente eléctrica.
 
-Cada árbol genera una clasificación individual. La decisión final se obtiene mediante un proceso de votación mayoritaria:
+Cada árbol genera una clasificación individual. La decisión final se obtiene mediante votación mayoritaria.
+
+La expresión matemática simplificada es:
 
 $$
-\boxed{
-\hat{C}=\mathrm{Moda}
-\left\{
-h_1(X),h_2(X),\ldots,h_{100}(X)
-\right\}
-}
+\hat{C}=\mathrm{Moda}(h_1(X),h_2(X),...,h_{100}(X))
 $$
 
 Donde:
 
-- \(X\): conjunto de variables de entrada.
-- \(h_i(X)\): clasificación generada por el árbol de decisión número \(i\).
-- \(100\): cantidad total de árboles del modelo.
-- \(\hat{C}\): categoría final obtenida mediante la votación mayoritaria.
+- X: conjunto de variables de entrada.
+- h1(X), h2(X), ..., h100(X): clasificaciones generadas por los árboles.
+- 100: cantidad total de árboles del modelo.
+- Ĉ: categoría final obtenida mediante la votación mayoritaria.
 
 **Aplicación en MOTORSENSE:**
 
-El algoritmo analiza simultáneamente las mediciones de vibración, temperatura y corriente eléctrica. Cada árbol genera una predicción sobre el estado del motor y, posteriormente, el modelo selecciona la categoría con mayor cantidad de votos.
+El algoritmo analiza simultáneamente las mediciones de vibración, temperatura y corriente eléctrica. Cada árbol genera una predicción sobre el estado del motor y posteriormente el modelo selecciona la categoría con mayor cantidad de votos.
 
 El resultado final permite clasificar el funcionamiento del motor en tres estados:
 
@@ -217,7 +210,7 @@ Permite identificar la conexión del microcontrolador ESP32 con los sensores de 
 
 El comportamiento predictivo de MOTORSENSE se basa en el análisis de las mediciones obtenidas durante el funcionamiento del motor.
 
-Mediante el método de mínimos cuadrados se determina la tendencia de cada variable y, posteriormente, se aplica la extrapolación lineal para estimar su comportamiento futuro.
+Mediante el método de mínimos cuadrados se determina la tendencia de cada variable y posteriormente se aplica la extrapolación lineal para estimar su comportamiento futuro.
 
 Por otro lado, Random Forest analiza las variables de entrada y genera una clasificación del estado operativo del motor.
 
