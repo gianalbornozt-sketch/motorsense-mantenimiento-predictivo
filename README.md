@@ -1,6 +1,19 @@
 # MOTORSENSE
 ### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
 
+**Universidad:** Universidad Nacional Mayor de San Marcos (UNMSM)  
+**Facultad:** Facultad de Ingeniería Electrónica y Eléctrica (FIEE)  
+**Curso:** Métodos Numéricos  
+**Docente:** Josué Miranda  
+**Año:** 2026
+
+### Integrantes
+
+- **Espinoza Quispe Anthony**
+- **Albornoz Tamayo Gian Carlos**
+- **Palomino Ccopa Khevyn Jahir**
+- **Mendoza Sanchez Jose Fabian**
+
 ---
 
 ## 1. Introducción
@@ -13,16 +26,7 @@ A través de un microcontrolador ESP32, los datos obtenidos son procesados y env
 
 El objetivo es facilitar la detección temprana de posibles anomalías y contribuir a un mantenimiento más oportuno del motor.
 
-## 2. Integrantes
-
-Proyecto desarrollado por:
-
-- **Espinoza Quispe Anthony**
-- **Albornoz Tamayo Gian Carlos**
-- **Palomino Ccopa Khevyn Jahir**
-- **Mendoza Sanchez Jose Fabian**
-
-## 3. Materiales y componentes
+## 2. Materiales y componentes
 
 Para la implementación del prototipo se utilizaron los siguientes componentes:
 
@@ -44,11 +48,11 @@ Para la implementación del prototipo se utilizaron los siguientes componentes:
 
 ![Materiales y componentes de MOTORSENSE](imagenes/materiales.png)
 
-## 4. Métodos matemáticos y computacionales empleados
+## 3. Métodos matemáticos y computacionales empleados
 
 MOTORSENSE integra métodos numéricos y algoritmos de aprendizaje automático para procesar las mediciones obtenidas de los sensores, analizar el comportamiento del motor y estimar posibles condiciones futuras.
 
-### 4.1. Evaluación mediante umbrales
+### 3.1. Evaluación mediante umbrales
 
 Este procedimiento permite comparar las mediciones de los sensores con valores de referencia para identificar el estado de funcionamiento del motor.
 
@@ -72,7 +76,7 @@ Donde:
 
 Este procedimiento se aplica a las variables monitoreadas para generar alertas cuando los valores superan los límites establecidos.
 
-### 4.2. Regresión lineal por mínimos cuadrados
+### 3.2. Regresión lineal por mínimos cuadrados
 
 Se emplea el método de mínimos cuadrados para encontrar una recta que represente la tendencia de las mediciones obtenidas durante el funcionamiento del motor.
 
@@ -114,7 +118,7 @@ El procedimiento utiliza las últimas diez mediciones de cada variable. A partir
 
 Una pendiente positiva indica una tendencia creciente; una negativa representa una tendencia decreciente.
 
-### 4.3. Extrapolación lineal
+### 3.3. Extrapolación lineal
 
 Una vez obtenida la ecuación mediante mínimos cuadrados, se utiliza para estimar valores posteriores al último dato registrado.
 
@@ -142,7 +146,7 @@ $$
 
 De esta manera, el sistema obtiene una proyección aproximada de veinte segundos, permitiendo observar la posible evolución de las variables monitoreadas.
 
-### 4.4. Algoritmo Random Forest
+### 3.4. Algoritmo Random Forest
 
 Random Forest es un método de aprendizaje automático supervisado que utiliza múltiples árboles de decisión para clasificar los datos.
 
@@ -183,7 +187,7 @@ El resultado final permite clasificar el funcionamiento del motor en tres estado
 - **WARNING:** presencia de condiciones de advertencia.
 - **CRITICAL:** presencia de condiciones críticas.
 
-### 4.5. Integración de los métodos
+### 3.5. Integración de los métodos
 
 Los métodos matemáticos y computacionales trabajan conjuntamente para proporcionar información sobre el comportamiento del motor.
 
@@ -196,7 +200,7 @@ El proceso comprende:
 5. Clasificación de las condiciones mediante Random Forest.
 6. Presentación de los resultados en el panel de monitoreo.
 
-## 5. Esquemático de conexiones
+## 4. Esquemático de conexiones
 
 El esquemático representa la distribución y conexión de los componentes electrónicos que conforman el sistema MOTORSENSE.
 
@@ -206,7 +210,7 @@ Permite identificar la conexión del microcontrolador ESP32 con los sensores de 
 
 ![Diagrama de conexiones de MOTORSENSE](imagenes/diagrama.png)
 
-## 6. Comportamiento predictivo del sistema
+## 5. Comportamiento predictivo del sistema
 
 El comportamiento predictivo de MOTORSENSE se basa en el análisis de las mediciones obtenidas durante el funcionamiento del motor.
 
@@ -220,7 +224,7 @@ La combinación de estos procedimientos permite identificar tendencias creciente
 
 ![Comportamiento predictivo de MOTORSENSE](imagenes/predictivo.png)
 
-## 7. Implementación del prototipo
+## 6. Implementación del prototipo
 
 La implementación física de MOTORSENSE consiste en el montaje e integración de los componentes electrónicos mediante una protoboard, permitiendo establecer las conexiones entre el ESP32, los sensores y los dispositivos de señalización.
 
@@ -230,10 +234,16 @@ Esta etapa permite comprobar la adquisición de datos, el funcionamiento de los 
 
 ![Implementación del prototipo MOTORSENSE](imagenes/protoboar.png)
 
+## 7. Enlace web del proyecto
+
+El código fuente, los esquemáticos, las imágenes y la documentación técnica de MOTORSENSE se encuentran disponibles en el siguiente repositorio:
+
+**Repositorio oficial:**
+
+[MotorSense – GitHub](https://github.com/gianalbornozt-sketch/motorsense-mantenimiento-predictivo)
+
 ---
 
 **MOTORSENSE**
 
 Sistema inteligente de monitoreo y mantenimiento predictivo de motores eléctricos.
-
-Proyecto académico desarrollado para el curso de Métodos Numéricos.
