@@ -1,6 +1,4 @@
-# motorsense-mantenimiento-predictivo
-Sistema inteligente de monitoreo y mantenimiento predictivo de motores eléctricos mediante ESP32, sensores IoT, aprendizaje automático y métodos numéricos.
-# ⚡ MOTORSENSE
+# MOTORSENSE
 ### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
 
 ## 1. Introducción
@@ -40,6 +38,10 @@ Para la implementación del prototipo se utilizaron los siguientes componentes:
 | Protoboard y cables jumper | Conexión de los componentes. |
 | Motor AC monofásico | Equipo sometido a monitoreo. |
 
+### Materiales utilizados
+
+![Materiales y componentes de MOTORSENSE](imagenes/materiales.png)
+
 ## 4. Métodos empleados
 
 El proyecto integra diferentes métodos matemáticos y computacionales para analizar las mediciones obtenidas por los sensores.
@@ -64,35 +66,44 @@ Permite analizar la tendencia de las variables mediante el ajuste de una recta m
 
 A partir de la recta calculada se proyectan diez valores futuros por variable. Considerando un intervalo de adquisición de dos segundos, se obtiene un horizonte aproximado de veinte segundos.
 
-## 5. Esquemático del sistema
+## 5. Esquemático de conexiones
 
-### 5.1. Diagrama general de funcionamiento
+El esquemático representa la distribución y conexión de los componentes electrónicos que conforman el sistema MOTORSENSE.
 
-El sistema sigue el siguiente proceso:
+Permite identificar la conexión del microcontrolador ESP32 con los sensores de vibración, temperatura y corriente, así como los elementos de visualización y alerta.
 
-```mermaid
-flowchart TD
-    A["Motor eléctrico AC"] --> B["Sensores"]
-    B --> C["ESP32"]
-    C --> D["Procesamiento y umbrales"]
-    D --> E["Alertas locales"]
-    C --> F["Comunicación Wi-Fi"]
-    F --> G["Panel de monitoreo Python"]
-    G --> H["Random Forest"]
-    G --> I["Regresión lineal"]
-    I --> J["Extrapolación"]
-    H --> K["Clasificación del estado"]
-    J --> K
-```
+### Diagrama de conexiones
 
-### 5.2. Esquemático de conexiones electrónicas
+![Diagrama de conexiones de MOTORSENSE](imagenes/diagrama.png)
 
-En este apartado se incorporará el diagrama de conexiones del ESP32 con los sensores, indicadores LED, pantalla LCD y buzzer utilizados en el prototipo.
+## 6. Comportamiento predictivo del sistema
 
-### 5.3. Implementación del prototipo
+El comportamiento predictivo de MOTORSENSE se basa en el análisis de las mediciones obtenidas durante el funcionamiento del motor.
 
-Se incluirán fotografías del montaje físico, distribución de los componentes electrónicos y conexión del sistema al motor eléctrico.
+El sistema utiliza el algoritmo Random Forest para clasificar las condiciones de operación y la regresión lineal por mínimos cuadrados para identificar las tendencias de las variables monitoreadas.
+
+Mediante la extrapolación lineal se estiman diez valores futuros, permitiendo observar cómo podrían evolucionar la vibración, la temperatura y la corriente eléctrica en los siguientes segundos.
+
+Este proceso permite anticipar posibles condiciones de advertencia o riesgo, proporcionando información que contribuye a la toma de decisiones para el mantenimiento preventivo.
+
+### Representación del comportamiento predictivo
+
+![Comportamiento predictivo de MOTORSENSE](imagenes/predictivo.png)
+
+## 7. Implementación del prototipo
+
+La implementación física de MOTORSENSE consiste en el montaje e integración de los componentes electrónicos mediante una protoboard, permitiendo establecer las conexiones entre el ESP32, los sensores y los dispositivos de señalización.
+
+Esta etapa permite comprobar la adquisición de datos, el funcionamiento de los componentes y la integración del sistema de monitoreo.
+
+### Montaje físico del circuito
+
+![Implementación del prototipo MOTORSENSE](imagenes/protoboar.png)
 
 ---
 
-**MOTORSENSE | Ingeniería aplicada al monitoreo inteligente de motores eléctricos.**
+**MOTORSENSE**
+
+Sistema inteligente de monitoreo y mantenimiento predictivo de motores eléctricos.
+
+Proyecto académico desarrollado para el curso de Métodos Numéricos.
