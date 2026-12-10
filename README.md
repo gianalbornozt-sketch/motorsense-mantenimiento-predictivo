@@ -1,6 +1,10 @@
 # MOTORSENSE
 ### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
 
+
+# MOTORSENSE
+### Sistema de monitoreo y mantenimiento predictivo de motores eléctricos
+
 ## 1. Introducción
 
 **MOTORSENSE** es un proyecto académico enfocado en el desarrollo de un sistema inteligente de monitoreo y mantenimiento predictivo para motores eléctricos monofásicos.
@@ -42,29 +46,151 @@ Para la implementación del prototipo se utilizaron los siguientes componentes:
 
 ![Materiales y componentes de MOTORSENSE](imagenes/materiales.png)
 
-## 4. Métodos empleados
+## 4. Métodos matemáticos y computacionales empleados
 
-El proyecto integra diferentes métodos matemáticos y computacionales para analizar las mediciones obtenidas por los sensores.
+MOTORSENSE integra métodos numéricos y algoritmos de aprendizaje automático para procesar las mediciones obtenidas de los sensores, analizar el comportamiento del motor y estimar posibles condiciones futuras.
 
 ### 4.1. Evaluación mediante umbrales
 
-Permite comparar las mediciones con límites establecidos para identificar tres estados de funcionamiento:
+Este procedimiento permite comparar las mediciones de los sensores con valores de referencia para identificar el estado de funcionamiento del motor.
 
-- **NORMAL:** funcionamiento dentro de los parámetros establecidos.
-- **WARNING:** detección de valores que superan los límites de advertencia.
-- **CRITICAL:** detección de valores que superan los límites críticos.
+Matemáticamente, se puede representar mediante una función por tramos:
 
-### 4.2. Random Forest
+$$
+E(x)=
+\begin{cases}
+NORMAL, & x \leq U_a\\
+WARNING, & U_a < x \leq U_c\\
+CRITICAL, & x > U_c
+\end{cases}
+$$
 
-Se utiliza un algoritmo de aprendizaje automático supervisado compuesto por 100 árboles de decisión. Analiza las variables de vibración, temperatura y corriente para clasificar el estado de funcionamiento del motor.
+Donde:
 
-### 4.3. Regresión lineal por mínimos cuadrados
+- \(x\): valor medido por el sensor.
+- \(U_a\): umbral de advertencia.
+- \(U_c\): umbral crítico.
+- \(E(x)\): estado identificado.
 
-Permite analizar la tendencia de las variables mediante el ajuste de una recta matemática a las últimas diez mediciones de cada sensor.
+Este procedimiento se aplica a las variables monitoreadas para generar alertas cuando los valores superan los límites establecidos.
 
-### 4.4. Extrapolación lineal
+### 4.2. Regresión lineal por mínimos cuadrados
 
-A partir de la recta calculada se proyectan diez valores futuros por variable. Considerando un intervalo de adquisición de dos segundos, se obtiene un horizonte aproximado de veinte segundos.
+Se emplea el método de mínimos cuadrados para encontrar una recta que represente la tendencia de las mediciones obtenidas durante el funcionamiento del motor.
+
+La ecuación general es:
+
+$$
+\boxed{\hat{y}=a+bt}
+$$
+
+Donde:
+
+- \(\hat{y}\): valor estimado.
+- \(a\): intercepto de la recta.
+- \(b\): pendiente.
+- \(t\): índice de tiempo o de observación.
+
+Para determinar los coeficientes se utilizan las siguientes expresiones:
+
+**Cálculo de la pendiente:**
+
+$$
+\boxed{
+b=\frac{n\sum t_i y_i-\sum t_i\sum y_i}
+{n\sum t_i^2-(\sum t_i)^2}
+}
+$$
+
+**Cálculo del intercepto:**
+
+$$
+\boxed{
+a=\frac{\sum y_i-b\sum t_i}{n}
+}
+$$
+
+Donde \(n\) representa la cantidad de observaciones utilizadas.
+
+**Aplicación en MOTORSENSE:**
+
+El procedimiento se realiza utilizando las últimas diez mediciones de cada variable. A partir de los datos registrados se calculan la pendiente y el intercepto, obteniendo una función matemática que representa la tendencia de la vibración, temperatura y corriente eléctrica.
+
+Una pendiente positiva indica una tendencia creciente; una negativa representa una tendencia decreciente.
+
+### 4.3. Extrapolación lineal
+
+Una vez obtenida la ecuación mediante mínimos cuadrados, se utiliza para estimar valores posteriores al último dato registrado.
+
+La expresión empleada es:
+
+$$
+\boxed{\hat{y}_{n+k}=a+b(n+k)}
+$$
+
+Donde:
+
+- \(a\): intercepto calculado.
+- \(b\): pendiente de la recta.
+- \(n\): última observación disponible.
+- \(k\): número de pasos futuros.
+- \(\hat{y}_{n+k}\): valor proyectado.
+
+En MOTORSENSE se proyectan diez pasos futuros por variable.
+
+Considerando un intervalo de adquisición de dos segundos:
+
+$$
+T=10\times 2=20\text{ segundos}
+$$
+
+De esta manera, el sistema obtiene una proyección aproximada de veinte segundos, permitiendo observar la posible evolución de las variables monitoreadas.
+
+### 4.4. Algoritmo Random Forest
+
+Random Forest es un método de aprendizaje automático supervisado que utiliza múltiples árboles de decisión para clasificar los datos.
+
+En MOTORSENSE se emplea un modelo compuesto por 100 árboles de decisión, que analizan las variables de entrada:
+
+$$
+X=[V,T,I]
+$$
+
+Donde:
+
+- \(V\): vibración.
+- \(T\): temperatura.
+- \(I\): corriente eléctrica.
+
+Cada árbol genera una clasificación individual. La decisión final se obtiene mediante votación mayoritaria:
+
+$$
+\boxed{
+\hat{C}=\operatorname{Moda}
+\{h_1(X),h_2(X),\ldots,h_{100}(X)\}
+}
+$$
+
+Donde:
+
+- \(h_i(X)\): clasificación generada por cada árbol.
+- \(\hat{C}\): categoría final del modelo.
+- Moda: categoría que recibe la mayor cantidad de votos.
+
+El resultado permite identificar uno de los tres estados de funcionamiento: NORMAL, WARNING o CRITICAL.
+
+### 4.5. Integración de los métodos
+
+Los métodos matemáticos y computacionales trabajan conjuntamente para proporcionar información sobre el comportamiento del motor.
+
+El proceso comprende:
+
+1. Captura de las mediciones de los sensores.
+2. Evaluación de los valores mediante umbrales.
+3. Análisis de tendencias mediante mínimos cuadrados.
+4. Proyección de valores futuros mediante extrapolación lineal.
+5. Clasificación de las condiciones mediante Random Forest.
+6. Presentación de los resultados en el panel de monitoreo.
 
 ## 5. Esquemático de conexiones
 
@@ -80,11 +206,11 @@ Permite identificar la conexión del microcontrolador ESP32 con los sensores de 
 
 El comportamiento predictivo de MOTORSENSE se basa en el análisis de las mediciones obtenidas durante el funcionamiento del motor.
 
-El sistema utiliza el algoritmo Random Forest para clasificar las condiciones de operación y la regresión lineal por mínimos cuadrados para identificar las tendencias de las variables monitoreadas.
+Mediante el método de mínimos cuadrados se determina la tendencia de cada variable y, posteriormente, se aplica la extrapolación lineal para estimar su comportamiento futuro.
 
-Mediante la extrapolación lineal se estiman diez valores futuros, permitiendo observar cómo podrían evolucionar la vibración, la temperatura y la corriente eléctrica en los siguientes segundos.
+Por otro lado, Random Forest analiza las variables de entrada y genera una clasificación del estado operativo del motor.
 
-Este proceso permite anticipar posibles condiciones de advertencia o riesgo, proporcionando información que contribuye a la toma de decisiones para el mantenimiento preventivo.
+La combinación de estos procedimientos permite identificar tendencias crecientes, observar posibles superaciones de los umbrales establecidos y reconocer condiciones que requieren atención.
 
 ### Representación del comportamiento predictivo
 
